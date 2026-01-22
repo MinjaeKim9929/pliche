@@ -293,3 +293,13 @@
 		0 10px 15px rgba(0, 0, 0, 0.15),
 		0 20px 25px rgba(0, 0, 0, 0.1);
 }
+
+/* Hide scrollbar utility */
+.hide-scrollbar {
+	-ms-overflow-style: none; /* IE and Edge */
+	scrollbar-width: none; /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+	display: none; /* Chrome, Safari, Opera */
+}

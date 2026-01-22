@@ -107,7 +107,7 @@ export const trackController = {
 	 */
 	async getPlaylistTracks(req: PlaylistTracksRequest, res: Response) {
 		const { playlistId } = req.params;
-		const { page = 1, limit = 50 } = req.query as unknown as ListTracksQuery;
+		const { page = 1, limit = 50 } = (req.validated?.query as ListTracksQuery) ?? {};
 
 		const { tracks, total } = await trackService.getPlaylistTracks(playlistId, page, limit);
 		const meta = createPaginationMeta(total, page, limit);

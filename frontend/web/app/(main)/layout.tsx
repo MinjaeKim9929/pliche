@@ -2,9 +2,9 @@ import { Navbar } from '@/components/layout/Navbar';
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
 	return (
-		<div className="min-h-screen bg-bg">
+		<div className="h-dvh flex flex-col bg-bg overflow-hidden">
 			{/* Main content area - account for bottom navbar */}
-			<main className="pb-20">{children}</main>
+			<main className="flex-1 overflow-hidden">{children}</main>
 			<Navbar />
 		</div>
 	);

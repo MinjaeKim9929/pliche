@@ -51,9 +51,10 @@ export function FeedContainer({ children, onEndReached, onIndexChange, className
 		<div
 			ref={containerRef}
 			className={`
-          h-dvh
+          h-full
           overflow-y-scroll
           snap-y snap-mandatory
+					overscroll-contain
           hide-scrollbar
           ${className}
         `}

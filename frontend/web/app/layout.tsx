@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en">
-			<body className={`${syne.variable} ${manrope.variable} antialiased bg-bg`}>
+			<body className={`${syne.variable} ${manrope.variable} antialiased bg-bg overflow-hidden h-dvh`}>
 				<AuthProvider>{children}</AuthProvider>
 			</body>
 		</html>

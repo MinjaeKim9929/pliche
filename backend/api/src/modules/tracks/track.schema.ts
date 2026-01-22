@@ -33,8 +33,7 @@ export const trackIdSchema = z.object({
 
 // Playlist ID param
 export const playlistIdSchema = z.object({
-	trackId: z.uuid(),
-	position: z.number().int().min(0).optional(),
+	playlistId: z.uuid(),
 });
 
 // Add track to playlist
@@ -45,6 +44,7 @@ export const addTrackToPlaylistSchema = z.object({
 
 // Remove track from playlist
 export const removeTrackFromPlaylistSchema = z.object({
+	playlistId: z.uuid(),
 	trackId: z.uuid(),
 });
 
