@@ -10,12 +10,22 @@ interface TrackListProps {
 	playlistName: string;
 	creatorName: string;
 	onClose: () => void;
+	variant?: 'panel' | 'overlay';
 }
 
-export function TrackList({ tracks, isLoading, playlistName, creatorName, onClose }: TrackListProps) {
+export function TrackList({
+	tracks,
+	isLoading,
+	playlistName,
+	creatorName,
+	onClose,
+	variant = 'overlay',
+}: TrackListProps) {
 	if (isLoading) {
 		return (
-			<div className="bg-surface rounded-xl p-4 mt-4 border border-border-subtle">
+			<div
+				className={`bg-surface p-4 border border-border-subtle ${variant === 'panel' ? 'rounded-lg h-full' : 'rounded-xl mt-4'}`}
+			>
 				<div className="animate-pulse space-y-3">
 					{[...Array(5)].map((_, i) => (
 						<div key={i} className="flex gap-3">
@@ -31,27 +41,35 @@ export function TrackList({ tracks, isLoading, playlistName, creatorName, onClos
 		);
 	}
 
+	const isPanel = variant === 'panel';
+
 	return (
-		<div className="bg-surface rounded-xl overflow-hidden mt-4 border border-border-subtle">
+		<div
+			className={`bg-surface overflow-hidden border border-border-subtle ${
+				isPanel ? 'rounded-lg h-full flex flex-col' : 'rounded-xl mt-4'
+			}`}
+		>
 			{/* Header */}
-			<div className="flex items-center justify-between p-4 border-b border-border-subtle">
+			<div className={`flex items-center justify-between border-b border-border-subtle ${isPanel ? 'p-3' : 'p-4'}`}>
 				<div>
-					<h3 className="font-syne font-semibold text-text-primary">{playlistName}</h3>
+					<h3 className={`font-syne font-semibold text-text-primary ${isPanel ? 'text-sm' : ''}`}>{playlistName}</h3>
 					<p className="text-xs text-text-muted">@{creatorName}</p>
 				</div>
-				<button
-					onClick={onClose}
-					className="p-2 text-text-muted hover:text-text-primary hover:bg-surface-hover rounded-lg transition-colors"
-					aria-label="Close track list"
-				>
-					<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-						<path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
-					</svg>
-				</button>
+				{!isPanel && (
+					<button
+						onClick={onClose}
+						className="p-2 text-text-muted hover:text-text-primary hover:bg-surface-hover rounded-lg transition-colors"
+						aria-label="Close track list"
+					>
+						<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+							<path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+						</svg>
+					</button>
+				)}
 			</div>
 
 			{/* Track List */}
-			<div className="max-h-[50vh] overflow-y-auto">
+			<div className={`overflow-y-auto ${isPanel ? 'flex-1' : 'max-h-[50vh]'}`}>
 				{tracks.length === 0 ? (
 					<div className="p-8 text-center text-text-muted">No tracks in this playlist yet</div>
 				) : (

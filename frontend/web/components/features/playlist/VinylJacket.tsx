@@ -2,7 +2,6 @@
 
 import Image from 'next/image';
 import { type HTMLAttributes } from 'react';
-import { Vinyl } from './Vinyl';
 
 type JacketSize = 'sm' | 'md' | 'lg' | 'xl';
 type JacketVariant = 'classic' | 'modern' | 'vintage';
@@ -50,7 +49,7 @@ export function VinylJacket({
 	// Classic variant: spine + gloss + layered shadows
 	if (variant === 'classic') {
 		return (
-			<div className={`${styles.wrapper} flex flex-col gap-3 ${className}`} {...props}>
+			<div className={`${styles.wrapper} flex flex-col gap-3 jacket-depth-shadow ${className}`} {...props}>
 				<div
 					onClick={onClick}
 					onKeyDown={(e) => onClick && (e.key === 'Enter' || e.key === ' ') && onClick()}
@@ -116,7 +115,6 @@ export function VinylJacket({
 						}}
 					/>
 				</div>
-
 				{/* Info Section */}
 				{showInfo && (title || creator) && (
 					<div className="flex flex-col gap-0.5 px-1">
@@ -137,7 +135,7 @@ export function VinylJacket({
 	// Modern variant: clean + 3D tilt on hover
 	if (variant === 'modern') {
 		return (
-			<div className={`${styles.wrapper} flex flex-col gap-3 ${className}`} {...props}>
+			<div className={`${styles.wrapper} flex flex-col gap-3 jacket-depth-shadow ${className}`} {...props}>
 				<div className="perspective-[1000px]">
 					<div
 						onClick={onClick}
@@ -171,7 +169,6 @@ export function VinylJacket({
 						/>
 					</div>
 				</div>
-
 				{/* Info Section */}
 				{showInfo && (title || creator) && (
 					<div className="flex flex-col gap-0.5 px-1">
@@ -192,7 +189,7 @@ export function VinylJacket({
 	// Vintage variant: paper texture + vignette + sepia
 	if (variant === 'vintage') {
 		return (
-			<div className={`${styles.wrapper} flex flex-col gap-3 ${className}`} {...props}>
+			<div className={`${styles.wrapper} flex flex-col gap-3 jacket-depth-shadow ${className}`} {...props}>
 				<div
 					onClick={onClick}
 					onKeyDown={(e) => onClick && (e.key === 'Enter' || e.key === ' ') && onClick()}
