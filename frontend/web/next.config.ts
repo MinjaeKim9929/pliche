@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
 			{ protocol: 'https', hostname: '*.supabase.co' },
 			{ protocol: 'https', hostname: 'i.scdn.co' }, // Spotify
 			{ protocol: 'https', hostname: '*.mzstatic.com' },
+			{ protocol: 'https', hostname: 'images.unsplash.com' },
 		],
 	},
 };
