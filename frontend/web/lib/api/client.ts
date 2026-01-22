@@ -6,9 +6,30 @@ type RequestOptions = {
 
 class ApiClient {
 	private baseUrl: string;
+	private authToken: string | null = null;
 
 	constructor(baseUrl: string) {
 		this.baseUrl = baseUrl;
+	}
+
+	setAuthToken(token: string | null) {
+		this.authToken = token;
+	}
+
+	private getHeaders(additionalHeaders?: Record<string, string>): Record<string, string> {
+		const headers: Record<string, string> = {
+			'Content-Type': 'application/json',
+		};
+
+		if (this.authToken) {
+			headers['Authorization'] = `Bearer ${this.authToken}`;
+		}
+
+		if (additionalHeaders) {
+			Object.assign(headers, additionalHeaders);
+		}
+
+		return headers;
 	}
 
 	private buildUrl(endpoint: string, params?: Record<string, string | number | boolean>): string {
@@ -32,10 +53,7 @@ class ApiClient {
 
 		const response = await fetch(url, {
 			method: 'GET',
-			headers: {
-				'Content-Type': 'application/json',
-				...options?.headers,
-			},
+			headers: this.getHeaders(options?.headers),
 		});
 
 		if (!response.ok) {
@@ -49,10 +67,7 @@ class ApiClient {
 	async post<T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> {
 		const response = await fetch(`${this.baseUrl}${endpoint}`, {
 			method: 'POST',
-			headers: {
-				'Content-Type': 'application/json',
-				...options?.headers,
-			},
+			headers: this.getHeaders(options?.headers),
 			body: body ? JSON.stringify(body) : undefined,
 		});
 
@@ -67,10 +82,7 @@ class ApiClient {
 	async patch<T>(endpoint: string, body?: unknown, options?: RequestOptions): Promise<T> {
 		const response = await fetch(`${this.baseUrl}${endpoint}`, {
 			method: 'PATCH',
-			headers: {
-				'Content-Type': 'application/json',
-				...options?.headers,
-			},
+			headers: this.getHeaders(options?.headers),
 			body: body ? JSON.stringify(body) : undefined,
 		});
 
@@ -85,10 +97,7 @@ class ApiClient {
 	async delete<T>(endpoint: string, options?: RequestOptions): Promise<T> {
 		const response = await fetch(`${this.baseUrl}${endpoint}`, {
 			method: 'DELETE',
-			headers: {
-				'Content-Type': 'application/json',
-				...options?.headers,
-			},
+			headers: this.getHeaders(options?.headers),
 		});
 
 		if (!response.ok) {
