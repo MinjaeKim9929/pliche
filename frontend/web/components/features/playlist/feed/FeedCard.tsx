@@ -19,10 +19,34 @@ interface FeedCardProps {
 }
 
 const positionStyles = {
-	previous: 'opacity-40 scale-[0.85] pointer-events-none',
-	current: 'opacity-100 scale-100',
-	next: 'opacity-40 scale-[0.85] pointer-events-none',
-	hidden: 'opacity-0 pointer-events-none',
+	previous: `
+		opacity-70
+		scale-[0.88]
+		-translate-y-[15%]
+		rotate-x-[8deg]
+		pointer-events-none
+		z-10
+	`,
+	current: `
+		opacity-100
+		scale-100
+		translate-y-0
+		rotate-x-0
+		z-30
+	`,
+	next: `
+		opacity-80
+		scale-[0.92]
+		translate-y-[10%]
+		rotate-x-[-5deg]
+		z-20
+	`,
+	hidden: `
+		opacity-40
+		scale-[0.8]
+		pointer-events-none
+		z-0
+	`,
 };
 
 export function FeedCard({
@@ -106,7 +130,16 @@ export function FeedCard({
 
 	return (
 		<div
-			className={`h-dvh snap-start snap-always flex flex-col items-center justify-center px-4 py-8 transition-all duration-300 ease-out ${positionStyles[position]}`}
+			className={`
+					h-[80vh]                                                                        
+          snap-center                                                                     
+          flex flex-col items-center justify-center                                       
+          px-4 py-4                                                                       
+          transition-all duration-500 ease-out
+					transform-3d
+					backface-hidden
+          ${positionStyles[position]} 
+				`}
 		>
 			{/* Gatefold Container */}
 			<div className="relative flex flex-col items-center max-w-4xl w-full">

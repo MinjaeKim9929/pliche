@@ -38,7 +38,7 @@ export function FeedContainer({ children, onEndReached, onIndexChange, className
 
 		const handleScroll = () => {
 			const scrollTop = container.scrollTop;
-			const itemHeight = container.clientHeight;
+			const itemHeight = window.innerHeight * 0.8;
 			const newIndex = Math.round(scrollTop / itemHeight);
 			onIndexChange(newIndex);
 		};
@@ -56,10 +56,26 @@ export function FeedContainer({ children, onEndReached, onIndexChange, className
           snap-y snap-mandatory
 					overscroll-contain
           hide-scrollbar
+					perspective-distant
+					transform-3d
+					relative
           ${className}
         `}
 		>
+			{/* Top crate edge */}
+			<div
+				className="sticky top-0 left-0 right-0 h-16 bg-linear-to-b from-bg via-bg/80       
+  to-transparent z-40 pointer-events-none"
+			/>
+
 			{children}
+
+			{/* Bottom crate edge */}
+			<div
+				className="sticky bottom-0 left-0 right-0 h-16 bg-linear-to-t from-bg via-bg/80    
+  to-transparent z-40 pointer-events-none mb-20"
+			/>
+
 			{/* Sentinel for infinite scroll */}
 			<div ref={sentinelRef} className="h-1" aria-hidden="true" />
 		</div>

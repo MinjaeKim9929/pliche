@@ -294,6 +294,67 @@
 		0 20px 25px rgba(0, 0, 0, 0.1);
 }
 
+/* Stacked vinyl crate effect */
+.jacket-stacked {
+	position: relative;
+}
+
+.jacket-stacked::before,
+.jacket-stacked::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: var(--color-surface-elevated);
+	z-index: -1;
+}
+
+.jacket-stacked::before {
+	transform: translateY(-8px) translateX(4px) scale(0.97);
+	opacity: 0.4;
+}
+
+.jacket-stacked::after {
+	transform: translateY(-16px) translateX(8px) scale(0.94);
+	opacity: 0.2;
+}
+
+/* Crate edge effect at top */
+.crate-edge-top {
+	position: relative;
+}
+
+.crate-edge-top::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 90%;
+	height: 4px;
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), transparent);
+	border-radius: 0 0 4px 4px;
+	z-index: 40;
+}
+
+/* Crate edge effect at bottom */
+.crate-edge-bottom {
+	position: relative;
+}
+
+.crate-edge-bottom::before {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 90%;
+	height: 4px;
+	background: linear-gradient(to top, rgba(0, 0, 0, 0.3), transparent);
+	border-radius: 4px 4px 0 0;
+	z-index: 40;
+}
+
 /* Hide scrollbar utility */
 .hide-scrollbar {
 	-ms-overflow-style: none; /* IE and Edge */
